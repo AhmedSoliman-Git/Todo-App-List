@@ -1,0 +1,373 @@
+@import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap");
+:root {
+  --dark-back: hsl(235, 21%, 11%);
+  --dark-item: hsl(235, 24%, 19%);
+  --dark-color: hsl(234, 39%, 85%);
+  --dark-hover: hsl(236, 33%, 92%);
+}
+
+::-webkit-scrollbar {
+  width: 2px; 
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05); 
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 0, 128, 0.5);
+  border-radius: 10px;
+  transition: all 0.3s ease-in-out;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 0, 128, 0.8); 
+}
+
+.items {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+  border-radius: 0.6rem;
+}
+.items :first-child {
+  border-top-left-radius: 0.6rem;
+  border-top-right-radius: 0.6rem;
+}
+.items .darkTheme:last-child {
+  border-bottom-left-radius: 0.6rem;
+  border-bottom-right-radius: 0.6rem;
+  border-bottom: none;
+}
+
+.darkTheme {
+  display: flex;
+  align-items: center;
+  background: var(--dark-item);
+  width: 100%;
+  padding: 1rem 0.9rem;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 400;
+}
+
+.itemsDetailsDark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--dark-item);
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 400;
+  border-bottom-right-radius: 0.6rem;
+  border-bottom-left-radius: 0.6rem;
+}
+.itemsDetailsDark p:nth-child(1) {
+  color: var(--dark-color);
+  font-size: 0.8rem;
+}
+.itemsDetailsDark ul {
+  display: flex;
+}
+.itemsDetailsDark ul li {
+  margin-left: 0.9rem;
+  font-size: 0.9rem;
+  color: var(--dark-color);
+  transition: all 0.1s ease-in;
+  cursor: pointer;
+  font-weight: 600;
+}
+.itemsDetailsDark p:last-child {
+  color: var(--dark-color);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.1s ease-in;
+}
+.itemsDetailsDark p:last-child:hover {
+  color: black;
+}
+.itemsDetailsDark ul li:hover {
+  color: black;
+}
+
+.darkTheme:not(:last-child) {
+  border-bottom: 1px solid hsl(234, 39%, 85%);
+}
+
+.darkTheme img {
+  display: none;
+  cursor: pointer;
+}
+.darkTheme:hover img {
+  display: block;
+  animation: cross 0.4s ease infinite forwards;
+}
+
+@keyframes cross {
+  0% {
+    opacity: 1;
+    transition: all 0.3s ease-in;
+  }
+  50% {
+    opacity: 0.5;
+    color: hsl(235, 21%, 11%);
+  }
+  100% {
+    opacity: 1;
+    color: black;
+  }
+}
+
+.darkTheme main {
+  display: flex;
+  align-items: center;
+}
+
+.darkTheme input[type="text"] {
+  margin-left: 2rem;
+  border: none;
+  outline: none;
+  flex: 1;
+}
+
+@keyframes strikeFade {
+  0% {
+    color: hsl(235, 21%, 11%);
+    text-decoration: none;
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    color: hsl(233, 14%, 55%);
+    text-decoration: line-through;
+    opacity: 1;
+  }
+}
+
+.darkTheme:has(input[type="checkbox"]:checked) label {
+  animation: strikeFade 0.4s ease forwards;
+}
+
+.darkTheme label {
+  margin-left: 2rem;
+  cursor: pointer;
+  width: 250px;
+  overflow-x: auto;
+  overflow-y: auto;
+  line-height: 5vh;
+
+  height: 5vh;
+  color: var(--dark-color);
+}
+.darkTheme input[type="checkbox"] {
+  cursor: pointer;
+  z-index: 100;
+  opacity: 0;
+}
+
+.darkTheme span {
+  margin-bottom: 1.2rem;
+  margin-left: -1rem;
+}
+.darkTheme input[type="checkbox"] + span::before {
+  content: "";
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 1px solid hsl(233, 11%, 84%);
+  position: absolute;
+  border-radius: 50%;
+  opacity: 1;
+}
+
+.darkTheme input[type="checkbox"]:hover + span::before {
+  content: "";
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 1px solid hsl(269, 91%, 46%);
+  position: absolute;
+  border-radius: 50%;
+  opacity: 1;
+}
+
+.darkTheme input[type="checkbox"] + span::after {
+  content: url("../images/icon-check.svg");
+
+  width: 1.2rem;
+  height: 1.2rem;
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(135deg, hsl(194, 34%, 13%), hsl(280, 87%, 65%));
+  transform: scale(0) rotate(360deg);
+  transition: all 0.3s ease-out;
+}
+
+.darkTheme input[type="checkbox"]:checked + span::after {
+  content: url("../images/icon-check.svg");
+  display: flex;
+  width: 1.2rem;
+  height: 1.2rem;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  animation: checkboxPop 0.35s ease forwards;
+}
+
+@keyframes checkboxPop {
+  0% {
+    transform: scale(0.3) rotate(180deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1) rotate(0deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* ////////////////////////////////////////////////////////////// */
+
+.itemClass {
+  display: flex;
+  align-items: center;
+  background: hsl(0, 0%, 98%);
+  width: 100%;
+  padding: 1rem 0.9rem;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 400;
+}
+
+.itemsDetails {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: hsl(0, 0%, 98%);
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 400;
+  border-bottom-right-radius: 0.6rem;
+  border-bottom-left-radius: 0.6rem;
+}
+.itemsDetails p:nth-child(1) {
+  color: hsl(236, 9%, 61%);
+  font-size: 0.8rem;
+}
+.itemsDetails ul {
+  display: flex;
+}
+.itemsDetails ul li {
+  margin-left: 0.9rem;
+  font-size: 0.9rem;
+  color: hsl(236, 9%, 61%);
+  transition: all 0.1s ease-in;
+  cursor: pointer;
+  font-weight: 600;
+}
+.itemsDetails p:last-child {
+  color: hsl(236, 9%, 61%);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.1s ease-in;
+}
+.itemsDetails p:last-child:hover {
+  color: black;
+}
+.itemsDetails ul li:hover {
+  color: black;
+}
+
+.itemClass:not(:last-child) {
+  border-bottom: 1px solid hsl(234, 39%, 85%);
+}
+
+.itemClass img {
+  display: none;
+  cursor: pointer;
+}
+.itemClass:hover img {
+  display: block;
+  animation: cross 0.4s ease infinite forwards;
+}
+
+.itemClass main {
+  display: flex;
+  align-items: center;
+}
+
+.itemClass input[type="text"] {
+  margin-left: 2rem;
+  border: none;
+  outline: none;
+  flex: 1;
+}
+
+.itemClass:has(input[type="checkbox"]:checked) label {
+  animation: strikeFade 0.4s ease forwards;
+}
+
+.itemClass label {
+  margin-left: 2rem;
+  cursor: pointer;
+  width: 250px;
+  overflow-x: auto;
+  overflow-y: auto;
+  height: 5vh;
+  line-height: 5vh;
+}
+
+.itemClass input[type="checkbox"] {
+  cursor: pointer;
+  z-index: 100;
+  opacity: 0;
+}
+
+.itemClass span {
+  margin-bottom: 1.2rem;
+  margin-left: -1rem;
+}
+.itemClass input[type="checkbox"] + span::before {
+  content: "";
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 1px solid hsl(233, 11%, 84%);
+  position: absolute;
+  border-radius: 50%;
+  opacity: 1;
+}
+
+.itemClass input[type="checkbox"]:hover + span::before {
+  content: "";
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 1px solid hsl(269, 91%, 46%);
+  position: absolute;
+  border-radius: 50%;
+  opacity: 1;
+}
+
+.itemClass input[type="checkbox"] + span::after {
+  content: url("../images/icon-check.svg");
+
+  width: 1.2rem;
+  height: 1.2rem;
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(135deg, hsl(192, 100%, 67%), hsl(280, 87%, 65%));
+  transform: scale(0) rotate(360deg);
+  transition: all 0.3s ease-out;
+}
+
+.itemClass input[type="checkbox"]:checked + span::after {
+  content: url("../images/icon-check.svg");
+  display: flex;
+  width: 1.2rem;
+  height: 1.2rem;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  animation: checkboxPop 0.35s ease forwards;
+}

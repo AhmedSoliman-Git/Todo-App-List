@@ -1,0 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap");
+
+.Todo {
+  position: relative;
+  z-index: 100;
+  box-sizing: border-box;
+  margin-top: -16rem;
+}
+.heading {
+  font-size: 2.5rem;
+  letter-spacing: 0.8rem;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 700;
+  color: hsl(0, 0%, 98%);
+}
+.Themes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+.Themes img {
+  cursor: pointer;
+}
+.darkMode {
+  background-color: var(--dark-item);
+  color: var(--dark-color);
+}
+.darkMode:hover {
+  color: var(--dark-hover);
+}
